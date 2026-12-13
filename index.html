@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nieuwjaarspubquiz 2027 · Online meedoen · Café het Bolle Buikje</title>
+<meta name="description" content="Doe online mee met de Nieuwjaarspubquiz van Café het Bolle Buikje.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --navy: #0B1530; --navy2: #16264D; --gold: #E8B954; --gold2: #F6D98E; --cream: #FFF3D6; --muted: #B3A47F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Lato, Calibri, sans-serif; color: var(--cream); background: var(--navy) url(assets/achtergrond.jpg) center top / cover fixed; min-height: 100vh; }
+  main { max-width: 960px; margin: 0 auto; padding: 40px 20px 56px; display: flex; flex-direction: column; gap: 28px; }
+  .hero { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; justify-content: center; text-align: left; }
+  .hero img { width: 200px; height: auto; }
+  .kicker { font-size: 13px; font-weight: 900; letter-spacing: 4px; color: var(--gold); }
+  h1 { margin: 6px 0; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: clamp(36px, 7vw, 58px); line-height: 1.05; }
+  h1 span { color: var(--gold); }
+  .sub { font-size: 19px; font-weight: 700; color: var(--gold2); }
+  .card { background: rgba(22, 38, 77, 0.88); border: 1.5px solid var(--gold); border-radius: 18px; padding: 28px; }
+  h2 { margin: 0 0 16px; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 28px; color: var(--gold); }
+  .countdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .countdown div { background: var(--navy); border-radius: 12px; padding: 14px 6px; }
+  .countdown b { display: block; font-family: 'Abril Fatface', serif; font-weight: 400; font-size: clamp(30px, 6vw, 48px); color: var(--gold); line-height: 1.1; }
+  .countdown small { font-size: 13px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
+  .status { margin: 0; font-size: 22px; font-weight: 900; text-align: center; color: var(--gold2); }
+  label { display: block; font-size: 13px; font-weight: 900; letter-spacing: 2px; color: var(--gold); margin-bottom: 8px; }
+  .join { display: flex; gap: 12px; flex-wrap: wrap; }
+  input { width: 100%; height: 52px; font: inherit; font-size: 18px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--gold); background: var(--cream); color: var(--navy); }
+  input:focus { outline: 3px solid var(--gold2); outline-offset: 2px; }
+  .btn { min-height: 52px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--gold); color: var(--navy); font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+  .btn:hover { background: var(--gold2); }
+  .btn.ghost { background: transparent; color: var(--gold2); border: 1.5px solid var(--gold); font-size: 15px; min-height: 44px; }
+  .btn.ghost:hover { background: rgba(232, 185, 84, 0.12); }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+  .hint { font-size: 15px; color: var(--cream); opacity: 0.85; margin: 14px 0 0; line-height: 1.5; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; }
+  .step .nr { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--gold); color: var(--navy); font-family: 'Abril Fatface', serif; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+  .step h3 { margin: 4px 0 4px; font-size: 17px; color: var(--gold2); }
+  .step p { margin: 0; font-size: 15px; line-height: 1.45; }
+  footer { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+  footer .quote { font-family: 'Abril Fatface', serif; font-size: 24px; color: var(--gold); }
+  footer small { color: var(--muted); font-size: 14px; }
+  #call { position: fixed; inset: 0; z-index: 50; background: var(--navy); display: flex; flex-direction: column; }
+  #call[hidden] { display: none; }
+  #call .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: var(--navy2); border-bottom: 1.5px solid var(--gold); }
+  #call .bar strong { font-family: 'Abril Fatface', serif; font-weight: 400; font-size: 20px; color: var(--gold); }
+  #call .bar img { width: 36px; height: 36px; }
+  #meet { flex: 1; min-height: 0; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--gold); color: var(--navy); font-weight: 900; padding: 12px 20px; border-radius: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="assets/logo.png" alt="Logo van Café het Bolle Buikje">
+    <div>
+      <div class="kicker">CAFÉ HET BOLLE BUIKJE PRESENTEERT</div>
+      <h1>Nieuwjaarspubquiz <span>2027</span></h1>
+      <div class="sub" id="datum">Oudejaarsavond 31 december 2026</div>
+    </div>
+  </header>
+
+  <section class="card" aria-labelledby="t-aftellen">
+    <h2 id="t-aftellen">De quiz begint over</h2>
+    <div class="countdown" id="countdown" aria-live="polite">
+      <div><b id="d">0</b><small>DAGEN</small></div>
+      <div><b id="h">0</b><small>UUR</small></div>
+      <div><b id="m">0</b><small>MIN</small></div>
+      <div><b id="s">0</b><small>SEC</small></div>
+    </div>
+    <p class="status" id="status" hidden></p>
+  </section>
+
+  <section class="card" aria-labelledby="t-meedoen">
+    <h2 id="t-meedoen">Doe mee via video</h2>
+    <form id="form" class="join" autocomplete="on">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column">
+        <label for="naam">TEAMNAAM OF JE EIGEN NAAM</label>
+        <input id="naam" name="naam" type="text" maxlength="40" placeholder="Bijvoorbeeld: De Oliebollen" required>
+      </div>
+      <div style="display: flex; align-items: flex-end">
+        <button class="btn" type="submit">
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="M16 10l6-3v10l-6-3z"></path></svg>
+          Doe mee aan de videocall
+        </button>
+      </div>
+    </form>
+    <div class="row">
+      <button class="btn ghost" type="button" id="kopieer">Link naar deze pagina kopiëren</button>
+    </div>
+    <p class="hint" id="uitleg">De videocall opent in een nieuw tabblad (Jitsi Meet, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Op je telefoon of tablet? Installeer dan eerst de gratis app <strong>Jitsi Meet</strong>.</p>
+  </section>
+
+  <section class="card" aria-labelledby="t-hoe">
+    <h2 id="t-hoe">Zo werkt het</h2>
+    <div class="steps">
+      <div class="step"><div class="nr">1</div><div><h3>Inloggen</h3><p>Vul je teamnaam in en klik op de knop. Kom op tijd, dan testen we even of iedereen ons hoort.</p></div></div>
+      <div class="step"><div class="nr">2</div><div><h3>Kijken en luisteren</h3><p>Mathias en Pieter delen hun scherm met de vragen, filmpjes en muziek. Zet je microfoon uit als je niet praat.</p></div></div>
+      <div class="step"><div class="nr">3</div><div><h3>Antwoorden</h3><p>Schrijf je antwoorden op papier. De quizmasters vertellen hoe je ze aan het eind inlevert.</p></div></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="quote">Geen grap te gek, geen buik te bol</div>
+    <small>Quizmasters: Mathias Valk en Pieter Lubberts</small>
+  </footer>
+</main>
+<div id="call" hidden>
+  <div class="bar">
+    <div style="display: flex; align-items: center; gap: 10px"><img src="assets/logo.png" alt=""><strong>Nieuwjaarspubquiz 2027</strong></div>
+    <button class="btn ghost" type="button" id="verlaat">Terug naar de lobby</button>
+  </div>
+  <div id="meet"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  // ===== Instellingen: pas deze aan =====
+  const INSTELLINGEN = {
+    // Naam van de Jitsi-vergaderruimte. Lang en uniek, zodat vreemden hem niet raden.
+    ruimte: "BolleBuikje-Nieuwjaarspubquiz-2027-s2lym1",
+    // Begintijd van de quiz (Nederlandse tijd).
+    start: "2026-12-31T20:30:00+01:00",
+    // Tekst onder de titel.
+    datum: "Oudejaarsavond 31 december 2026 · aanvang 20:30",
+    // JaaS (8x8) AppID, begint met "vpaas-magic-cookie-". Leeg = de call opent op meet.jit.si in een nieuw tabblad.
+    jaasAppId: ""
+  };
+  // =====================================
+
+  document.getElementById("datum").textContent = INSTELLINGEN.datum;
+  const startTijd = new Date(INSTELLINGEN.start).getTime();
+  const nieuwjaar = new Date("2027-01-01T00:00:00+01:00").getTime();
+  const el = (id) => document.getElementById(id);
+
+  function tik() {
+    const nu = Date.now();
+    const rest = startTijd - nu;
+    if (rest > 0) {
+      el("d").textContent = Math.floor(rest / 86400000);
+      el("h").textContent = Math.floor(rest / 3600000) % 24;
+      el("m").textContent = Math.floor(rest / 60000) % 60;
+      el("s").textContent = Math.floor(rest / 1000) % 60;
+      return;
+    }
+    el("countdown").hidden = true;
+    el("t-aftellen").textContent = nu >= nieuwjaar ? "Gelukkig nieuwjaar!" : "We zijn begonnen!";
+    const st = el("status");
+    st.hidden = false;
+    st.textContent = nu >= nieuwjaar ? "Proost op 2027! Bedankt voor het meedoen." : "De quiz is bezig. Snel meedoen hieronder!";
+  }
+  tik();
+  setInterval(tik, 1000);
+
+  const naamVeld = el("naam");
+  try { naamVeld.value = localStorage.getItem("pubquiz-naam") || ""; } catch (e) {}
+
+  // Moderatorlink voor de quizmasters: https://.../#jwt=TOKEN (staat nooit in deze code)
+  const jwt = new URLSearchParams(location.hash.slice(1)).get("jwt") || "";
+  let api = null;
+
+  if (INSTELLINGEN.jaasAppId) {
+    el("uitleg").innerHTML = "De videocall start hier in de pagina (Jitsi via 8x8, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Werkt in Chrome, Edge, Firefox en Safari, ook op je telefoon.";
+    const sc = document.createElement("script");
+    sc.src = "https://8x8.vc/" + INSTELLINGEN.jaasAppId + "/external_api.js";
+    sc.async = true;
+    document.head.appendChild(sc);
+  }
+
+  function startIngebouwd(naam) {
+    if (typeof JitsiMeetExternalAPI === "undefined") { toast("De videocall laadt nog, probeer het zo opnieuw."); return; }
+    el("call").hidden = false;
+    document.body.style.overflow = "hidden";
+    const opties = {
+      roomName: INSTELLINGEN.jaasAppId + "/" + INSTELLINGEN.ruimte,
+      parentNode: el("meet"),
+      width: "100%",
+      height: "100%",
+      userInfo: { displayName: naam },
+      configOverwrite: { subject: "Nieuwjaarspubquiz 2027", prejoinConfig: { enabled: true }, startWithAudioMuted: true },
+      lang: "nl"
+    };
+    if (jwt) opties.jwt = jwt;
+    api = new JitsiMeetExternalAPI("8x8.vc", opties);
+    api.addListener("readyToClose", stopIngebouwd);
+  }
+
+  function stopIngebouwd() {
+    if (api) { api.dispose(); api = null; }
+    el("call").hidden = true;
+    document.body.style.overflow = "";
+  }
+  el("verlaat").addEventListener("click", stopIngebouwd);
+
+  el("form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const naam = naamVeld.value.trim();
+    if (!naam) { naamVeld.focus(); return; }
+    try { localStorage.setItem("pubquiz-naam", naam); } catch (e) {}
+    if (INSTELLINGEN.jaasAppId) { startIngebouwd(naam); return; }
+    const hash = "#userInfo.displayName=" + encodeURIComponent(JSON.stringify(naam)) +
+                 "&config.subject=" + encodeURIComponent(JSON.stringify("Nieuwjaarspubquiz 2027"));
+    window.open("https://meet.jit.si/" + encodeURIComponent(INSTELLINGEN.ruimte) + hash, "_blank", "noopener");
+  });
+
+  function toast(tekst) {
+    const t = el("toast");
+    t.textContent = tekst;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2200);
+  }
+  el("kopieer").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(location.origin + location.pathname); toast("Link gekopieerd!"); }
+    catch (e) { toast("Kopiëren lukte niet, kopieer de link uit de adresbalk."); }
+  });
+</script>
+</body>
+</html>
