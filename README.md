@@ -27,4 +27,14 @@ Bovenaan het script in `index.html` staat een blok `INSTELLINGEN`:
 
 De call is ingebouwd in de pagina via JaaS (Jitsi as a Service van 8x8), gratis tot 25 deelnemers tegelijk. De AppID staat in `INSTELLINGEN.jaasAppId`. Maak je dat veld leeg, dan opent de call weer in een nieuw tabblad op meet.jit.si.
 
-Een moderatorsleutel (JWT) is niet nodig voor een gewone call. Wil je toch moderatorrechten, open de site dan als `https://lubberts-maritiem.github.io/pubquiz/#jwt=SLEUTEL`. De sleutel staat dan alleen in jouw link, nooit in de code.
+## Wachtkamer en quizmasters
+
+Gasten doen mee zonder sleutel en zijn gewone deelnemers. Quizmasters zijn moderator via een persoonlijke sleutel (JWT):
+
+1. Open `https://lubberts-maritiem.github.io/pubquiz/#quizmaster`.
+2. Plak je quizmastersleutel in het vak **Quizmastersleutel** en klik **Bewaren**. De sleutel blijft alleen in die browser bewaard.
+3. Doe mee. Zodra je moderator bent, gaat de **wachtkamer** automatisch aan. Gasten kloppen aan; jij krijgt een melding met **Toelaten / Afwijzen**.
+
+Kom als eerste binnen: wie vóór de quizmaster binnenkomt, zit er al in voordat de wachtkamer aangaat.
+
+De sleutels zijn ondertekend met een eigen sleutelpaar (publieke sleutel staat in JaaS onder API keys) en zijn geldig tot 2 januari 2027. De sleutels staan nooit in deze repository.

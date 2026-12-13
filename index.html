@@ -96,6 +96,21 @@
     <p class="hint" id="uitleg">De videocall opent in een nieuw tabblad (Jitsi Meet, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Op je telefoon of tablet? Installeer dan eerst de gratis app <strong>Jitsi Meet</strong>.</p>
   </section>
 
+  <section class="card" id="qm" aria-labelledby="t-qm" hidden>
+    <h2 id="t-qm">Quizmaster</h2>
+    <p class="hint" id="qm-status" style="margin-top: 0">Plak hier je quizmastersleutel. Hij wordt alleen op dit apparaat bewaard.</p>
+    <form id="qm-form" class="join" style="margin-top: 14px">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column">
+        <label for="qm-sleutel">QUIZMASTERSLEUTEL</label>
+        <input id="qm-sleutel" type="password" autocomplete="off" spellcheck="false">
+      </div>
+      <div style="display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap">
+        <button class="btn" type="submit">Bewaren</button>
+        <button class="btn ghost" type="button" id="qm-wis">Sleutel wissen</button>
+      </div>
+    </form>
+  </section>
+
   <section class="card" aria-labelledby="t-hoe">
     <h2 id="t-hoe">Zo werkt het</h2>
     <div class="steps">
@@ -160,9 +175,37 @@
   const naamVeld = el("naam");
   try { naamVeld.value = localStorage.getItem("pubquiz-naam") || ""; } catch (e) {}
 
-  // Moderatorlink voor de quizmasters: https://.../#jwt=TOKEN (staat nooit in deze code)
-  const jwt = new URLSearchParams(location.hash.slice(1)).get("jwt") || "";
+  // Quizmasters: open de pagina met #quizmaster en plak eenmalig je sleutel (JWT).
+  // De sleutel blijft in de browser van de quizmaster en staat nooit in deze code.
+  let jwt = "";
+  try { jwt = localStorage.getItem("pubquiz-jwt") || ""; } catch (e) {}
   let api = null;
+
+  function toonQuizmaster() {
+    const zichtbaar = location.hash === "#quizmaster" || !!jwt;
+    el("qm").hidden = !zichtbaar;
+    el("qm-status").textContent = jwt
+      ? "Je sleutel is bewaard. Als je meedoet, ben je moderator en gaat de wachtkamer automatisch aan. Gasten laat je binnen via de melding in beeld."
+      : "Plak hier je quizmastersleutel. Hij wordt alleen op dit apparaat bewaard.";
+  }
+  toonQuizmaster();
+  window.addEventListener("hashchange", toonQuizmaster);
+  el("qm-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const waarde = el("qm-sleutel").value.trim();
+    if (!waarde) return;
+    jwt = waarde;
+    try { localStorage.setItem("pubquiz-jwt", jwt); } catch (e) {}
+    el("qm-sleutel").value = "";
+    toonQuizmaster();
+    toast("Sleutel bewaard");
+  });
+  el("qm-wis").addEventListener("click", () => {
+    jwt = "";
+    try { localStorage.removeItem("pubquiz-jwt"); } catch (e) {}
+    toonQuizmaster();
+    toast("Sleutel gewist");
+  });
 
   if (INSTELLINGEN.jaasAppId) {
     el("uitleg").innerHTML = "De videocall start hier in de pagina (Jitsi via 8x8, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Werkt in Chrome, Edge, Firefox en Safari, ook op je telefoon.";
@@ -188,6 +231,13 @@
     if (jwt) opties.jwt = jwt;
     api = new JitsiMeetExternalAPI("8x8.vc", opties);
     api.addListener("readyToClose", stopIngebouwd);
+    // Wachtkamer: zodra een quizmaster moderator is, gaat de wachtkamer aan.
+    api.addListener("participantRoleChanged", (e) => {
+      if (e.role === "moderator" && jwt) {
+        api.executeCommand("toggleLobby", true);
+        toast("Wachtkamer staat aan");
+      }
+    });
   }
 
   function stopIngebouwd() {
