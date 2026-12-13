@@ -23,6 +23,8 @@ Bovenaan het script in `index.html` staat een blok `INSTELLINGEN`:
 - **Scherm delen met geluid:** speel de PowerPoint af in de presentatieweergave en deel het venster. Voor video's en muziek met geluid: deel in Chrome of Edge een **tabblad** of je **hele scherm** en vink *Systeemaudio/tabbladaudio delen* aan.
 - **Vraag deelnemers hun microfoon uit te zetten** tijdens de vragen.
 
-## Waarom geen ingebouwde videocall?
+## Videocall via JaaS (8x8)
 
-Jitsi staat sinds 2024 niet meer toe dat meet.jit.si langer dan 5 minuten in een andere website is ingebouwd. Daarom opent de call in een nieuw tabblad. Wil je de call toch in de pagina zelf: dat kan met JaaS (8x8), gratis tot 25 deelnemers, maar dan heb je een account en API-sleutel nodig.
+De call is ingebouwd in de pagina via JaaS (Jitsi as a Service van 8x8), gratis tot 25 deelnemers tegelijk. De AppID staat in `INSTELLINGEN.jaasAppId`. Maak je dat veld leeg, dan opent de call weer in een nieuw tabblad op meet.jit.si.
+
+Een moderatorsleutel (JWT) is niet nodig voor een gewone call. Wil je toch moderatorrechten, open de site dan als `https://lubberts-maritiem.github.io/pubquiz/#jwt=SLEUTEL`. De sleutel staat dan alleen in jouw link, nooit in de code.
