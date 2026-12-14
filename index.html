@@ -91,9 +91,6 @@
         </button>
       </div>
     </form>
-    <div class="row">
-      <button class="btn ghost" type="button" id="kopieer">Link naar deze pagina kopiëren</button>
-    </div>
     <p class="hint" id="uitleg">De videocall opent in een nieuw tabblad (Jitsi Meet, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Op je telefoon of tablet? Installeer dan eerst de gratis app <strong>Jitsi Meet</strong>.</p>
   </section>
 
@@ -143,7 +140,7 @@
     // Begintijd van de quiz (Nederlandse tijd).
     start: "2026-12-31T20:30:00+01:00",
     // Tekst onder de titel.
-    datum: "Oudejaarsavond 31 december 2026 · aanvang 20:30",
+    datum: "Oudejaarsavond 31 december 2026 · aanvang rond 20:30",
     // JaaS (8x8) AppID, begint met "vpaas-magic-cookie-". Leeg = de call opent op meet.jit.si in een nieuw tabblad.
     jaasAppId: "vpaas-magic-cookie-7a6170f550a74d8bb3a7833fb5d5fd47"
   };
@@ -209,7 +206,7 @@
   });
 
   if (INSTELLINGEN.jaasAppId) {
-    el("uitleg").innerHTML = "De videocall start hier in de pagina (Jitsi via 8x8, gratis, geen account nodig). Geef je browser toestemming voor camera en microfoon. Werkt in Chrome, Edge, Firefox en Safari, ook op je telefoon.";
+    el("uitleg").innerHTML = "De videocall start hier in de pagina. Geef je browser toestemming voor camera en microfoon. Werkt in Chrome, Edge, Firefox en Safari, ook op je telefoon.";
     const sc = document.createElement("script");
     sc.src = "https://8x8.vc/" + INSTELLINGEN.jaasAppId + "/external_api.js";
     sc.async = true;
@@ -265,10 +262,6 @@
     t.classList.add("show");
     setTimeout(() => t.classList.remove("show"), 2200);
   }
-  el("kopieer").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(location.origin + location.pathname); toast("Link gekopieerd!"); }
-    catch (e) { toast("Kopiëren lukte niet, kopieer de link uit de adresbalk."); }
-  });
 </script>
 </body>
 </html>
