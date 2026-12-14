@@ -29,12 +29,22 @@ De call is ingebouwd in de pagina via JaaS (Jitsi as a Service van 8x8), gratis 
 
 ## Wachtkamer en quizmasters
 
-Gasten doen mee zonder sleutel en zijn gewone deelnemers. Quizmasters zijn moderator via een persoonlijke sleutel (JWT):
+Gasten doen mee zonder login en zijn gewone deelnemers. Quizmasters loggen in met een wachtwoord en worden moderator:
 
-1. Open `https://lubberts-maritiem.github.io/pubquiz/#quizmaster`.
-2. Plak je quizmastersleutel in het vak **Quizmastersleutel** en klik **Bewaren**. De sleutel blijft alleen in die browser bewaard.
+1. Open `https://bollebuikje.vercel.app/#quizmaster`.
+2. Vul je naam in, daarna het **wachtwoord**, en klik **Inloggen**. Je blijft 12 uur ingelogd in die browser.
 3. Doe mee. Zodra je moderator bent, gaat de **wachtkamer** automatisch aan. Gasten kloppen aan; jij krijgt een melding met **Toelaten / Afwijzen**.
 
 Kom als eerste binnen: wie vóór de quizmaster binnenkomt, zit er al in voordat de wachtkamer aangaat.
 
-De sleutels zijn ondertekend met een eigen sleutelpaar (publieke sleutel staat in JaaS onder API keys) en zijn geldig tot 2 januari 2027. De sleutels staan nooit in deze repository.
+De login werkt alleen op Vercel, want hij gebruikt de serverfunctie `api/quizmaster.js`. Die controleert het wachtwoord en maakt een moderatorsleutel (JWT) die 12 uur geldig is.
+
+### Instellingen in Vercel (Settings > Environment Variables)
+
+| Naam | Inhoud |
+|---|---|
+| `QUIZMASTER_WACHTWOORD` | het wachtwoord voor de quizmasters |
+| `JAAS_PRIVATE_KEY` | de private key (PEM) van de API key in JaaS |
+| `JAAS_KEY_ID` | de Key ID uit JaaS (het deel na de `/`) |
+
+Na het wijzigen van deze waarden: **Redeploy** in Vercel. Geen van deze waarden staat in deze repository.

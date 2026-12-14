@@ -96,17 +96,19 @@
 
   <section class="card" id="qm" aria-labelledby="t-qm" hidden>
     <h2 id="t-qm">Quizmaster</h2>
-    <p class="hint" id="qm-status" style="margin-top: 0">Plak hier je quizmastersleutel. Hij wordt alleen op dit apparaat bewaard.</p>
+    <p class="hint" id="qm-status" style="margin-top: 0">Log in met het quizmasterwachtwoord. Vul hierboven eerst je eigen naam in.</p>
     <form id="qm-form" class="join" style="margin-top: 14px">
       <div style="flex: 1 1 260px; display: flex; flex-direction: column">
-        <label for="qm-sleutel">QUIZMASTERSLEUTEL</label>
-        <input id="qm-sleutel" type="password" autocomplete="off" spellcheck="false">
+        <label for="qm-wachtwoord">WACHTWOORD</label>
+        <input id="qm-wachtwoord" type="password" autocomplete="current-password">
       </div>
       <div style="display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap">
-        <button class="btn" type="submit">Bewaren</button>
-        <button class="btn ghost" type="button" id="qm-wis">Sleutel wissen</button>
+        <button class="btn" type="submit" id="qm-knop">Inloggen</button>
       </div>
     </form>
+    <div class="row" id="qm-uit-rij" hidden>
+      <button class="btn ghost" type="button" id="qm-uit">Uitloggen als quizmaster</button>
+    </div>
   </section>
 
   <section class="card" aria-labelledby="t-hoe">
@@ -173,36 +175,68 @@
   const naamVeld = el("naam");
   try { naamVeld.value = localStorage.getItem("pubquiz-naam") || ""; } catch (e) {}
 
-  // Quizmasters: open de pagina met #quizmaster en plak eenmalig je sleutel (JWT).
-  // De sleutel blijft in de browser van de quizmaster en staat nooit in deze code.
+  // Quizmasters: open de pagina met #quizmaster en log in met het wachtwoord.
+  // De server (api/quizmaster.js op Vercel) controleert het wachtwoord en geeft
+  // een moderatorsleutel die 12 uur geldig is. Die blijft alleen in deze browser.
   let jwt = "";
-  try { jwt = localStorage.getItem("pubquiz-jwt") || ""; } catch (e) {}
   let api = null;
+  try {
+    localStorage.removeItem("pubquiz-jwt"); // oude handmatige sleutel opruimen
+    const opgeslagen = JSON.parse(localStorage.getItem("pubquiz-qm") || "null");
+    if (opgeslagen && opgeslagen.jwt && opgeslagen.geldigTot > Date.now() + 60000) jwt = opgeslagen.jwt;
+    else localStorage.removeItem("pubquiz-qm");
+  } catch (e) {}
 
   function toonQuizmaster() {
-    const zichtbaar = location.hash === "#quizmaster" || !!jwt;
-    el("qm").hidden = !zichtbaar;
+    el("qm").hidden = !(location.hash === "#quizmaster" || !!jwt);
+    el("qm-form").hidden = !!jwt;
+    el("qm-uit-rij").hidden = !jwt;
     el("qm-status").textContent = jwt
-      ? "Je sleutel is bewaard. Als je meedoet, ben je moderator en gaat de wachtkamer automatisch aan. Gasten laat je binnen via de melding in beeld."
-      : "Plak hier je quizmastersleutel. Hij wordt alleen op dit apparaat bewaard.";
+      ? "Je bent ingelogd als quizmaster. Als je meedoet, ben je moderator en gaat de wachtkamer automatisch aan. Gasten laat je binnen via de melding in beeld."
+      : "Log in met het quizmasterwachtwoord. Vul hierboven eerst je eigen naam in.";
   }
   toonQuizmaster();
   window.addEventListener("hashchange", toonQuizmaster);
-  el("qm-form").addEventListener("submit", (e) => {
+
+  el("qm-form").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const waarde = el("qm-sleutel").value.trim();
-    if (!waarde) return;
-    jwt = waarde;
-    try { localStorage.setItem("pubquiz-jwt", jwt); } catch (e) {}
-    el("qm-sleutel").value = "";
-    toonQuizmaster();
-    toast("Sleutel bewaard");
+    const wachtwoord = el("qm-wachtwoord").value;
+    if (!wachtwoord) { el("qm-wachtwoord").focus(); return; }
+    const knop = el("qm-knop");
+    knop.disabled = true;
+    knop.textContent = "Bezig…";
+    try {
+      const r = await fetch("api/quizmaster", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ wachtwoord, naam: naamVeld.value.trim() || "Quizmaster" })
+      });
+      let data = {};
+      try { data = await r.json(); } catch (e) {}
+      if (r.ok && data.jwt) {
+        jwt = data.jwt;
+        try { localStorage.setItem("pubquiz-qm", JSON.stringify({ jwt: data.jwt, geldigTot: data.geldigTot })); } catch (e) {}
+        el("qm-wachtwoord").value = "";
+        toonQuizmaster();
+        toast("Ingelogd als quizmaster");
+      } else if (r.status === 404 || r.status === 405) {
+        toast("Inloggen werkt alleen op bollebuikje.vercel.app");
+      } else {
+        toast(data.fout || "Inloggen lukte niet, probeer het opnieuw.");
+      }
+    } catch (err) {
+      toast("Geen verbinding, probeer het opnieuw.");
+    } finally {
+      knop.disabled = false;
+      knop.textContent = "Inloggen";
+    }
   });
-  el("qm-wis").addEventListener("click", () => {
+
+  el("qm-uit").addEventListener("click", () => {
     jwt = "";
-    try { localStorage.removeItem("pubquiz-jwt"); } catch (e) {}
+    try { localStorage.removeItem("pubquiz-qm"); } catch (e) {}
     toonQuizmaster();
-    toast("Sleutel gewist");
+    toast("Uitgelogd");
   });
 
   if (INSTELLINGEN.jaasAppId) {
